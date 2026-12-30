@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nokly - приложение для тех, кто сдаёт квартиры посуточно</title>
+<meta name="description" content="Nokly разбирает письма о бронях, отвечает гостям и считает деньги по квартирам. Скоро открытие, ранний доступ по записи.">
+<meta name="theme-color" content="#F3F3F3">
+<!-- пока не опубликовано: убрать перед запуском -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Сдаёте посуточно? Вечер - Ваш.">
+<meta property="og:description" content="Nokly разбирает письма о бронях, отвечает гостям и считает деньги по квартирам. Скоро открытие.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nokly">
+<meta property="og:locale" content="ru_RU">
+<!-- после выбора домена: полный адрес картинки (https://...) и og:url -->
+<meta property="og:image" content="https://6cc9sd8khk-sketch.github.io/nokly/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Белая стена, в ней пять синих квартир. Одна висит в воздухе перед своей нишей.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
+<link rel="stylesheet" href="style.css?v=6">
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("m")</script>
+<!--preload--><script>
+/* первый экран - раньше всего остального; манифест и шрифт - только с сервера, по двойному клику браузер их не даст */
+(function(){var v=innerWidth<700?"m":"d",web=location.protocol.indexOf("http")===0;
+function add(a){var l=document.createElement("link"),k;for(k in a)l.setAttribute(k,a[k]);document.head.appendChild(l)}
+add({rel:"preload",as:"image",href:"img/wall-"+v+"-off.webp"});add({rel:"preload",as:"image",href:"img/block-"+v+"-11.webp"});
+if(web){add({rel:"preload",as:"font",type:"font/woff2",href:"font/Akt.woff2",crossorigin:""});add({rel:"manifest",href:"site.webmanifest"})}})()
+</script><!--/preload-->
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<!-- знак и слово: одни кривые на всю страницу -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="pane"><path d="M0 92L170 36 214 118 44 178Z"/><path d="M196 27L300 0 350 74 242 109Z"/><path d="M60 202L232 142 318 290 146 392Z"/><path d="M262 130L368 96 456 214 348 274Z"/></g>
+<path id="n-body" d="M0 0V-100H44.5A47.5 47.5 0 0 1 92 -52.5V-42.32A28 28 0 0 0 62.8 -42.32V-52.5A18.3 18.3 0 0 0 44.5 -70.8H29.2V0Z"/>
+<circle id="n-dot" cx="77.4" cy="-18.43" r="19"/>
+<path id="w-body" d="M0 0V-100H44.5A47.5 47.5 0 0 1 92 -52.5V-31.55A21.4 21.4 0 0 0 62.8 -31.55V-52.5A18.3 18.3 0 0 0 44.5 -70.8H29.2V0Z"/>
+<circle id="w-dot" cx="77.4" cy="-15.91" r="16.4"/>
+<path id="okly" d="M156.52 2.4H155.72Q140.84 2.4 129.92 -4.04Q119 -10.48 113 -22.18Q107 -33.88 107 -49.6V-50.4Q107 -66.12 113 -77.82Q119 -89.52 129.92 -95.96Q140.84 -102.4 155.72 -102.4H156.52Q171.4 -102.4 182.32 -95.96Q193.24 -89.52 199.24 -77.82Q205.24 -66.12 205.24 -50.4V-49.6Q205.24 -33.88 199.24 -22.18Q193.24 -10.48 182.32 -4.04Q171.4 2.4 156.52 2.4ZM156.52 -22.16Q166 -22.16 170.98 -29.4Q175.96 -36.64 175.96 -49.6V-50.4Q175.96 -63.48 170.98 -70.66Q166 -77.84 156.52 -77.84H155.72Q146.36 -77.84 141.32 -70.66Q136.28 -63.48 136.28 -50.4V-49.6Q136.28 -36.64 141.32 -29.4Q146.36 -22.16 155.72 -22.16ZM221.5 0V-140H250.3V-58L286.46 -100H319.1L284.62 -59.68L319.1 0H285.18L261.26 -42L250.3 -29.04V0ZM331.48 0V-140H360.76V0ZM396.74 40 408.42 2.56 371.14 -100H403.22L423.3 -31.12L442.66 -100H472.1L425.86 40Z"/>
+</defs></svg>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero" aria-label="Nokly, к началу страницы"><svg viewBox="0 -142 472.1 184" aria-hidden="true"><use href="#w-body"/><use class="logo-dot" href="#w-dot"/><use href="#okly"/></svg></a>
+  <nav aria-label="Разделы">
+    <a href="#pochta">Почта</a><a href="#gosti">Гости</a><a href="#cena">Цена</a><a href="#voprosy">Вопросы</a>
+  </nav>
+  <a class="btn btn-s" href="#dostup">Ранний доступ</a>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- 1. Первый экран: стена, пять квартир, одна в воздухе -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="hero-pin">
+    <div class="scene" id="scene" role="img" aria-label="Белая стена, в ней пять синих квартир. Одна висит в воздухе перед своей нишей."></div>
+    <div class="hero-txt">
+      <h1 id="h1">Сдаёте посуточно? <br>Вечер - Ваш.</h1>
+      <p>Nokly разбирает письма о бронях, отвечает гостям и считает деньги по квартирам.</p>
+      <p class="soon"><b>Скоро открытие.</b> Сейчас - запись на ранний доступ.</p>
+      <a class="btn" href="#dostup">Получить ранний доступ</a>
+    </div>
+  </div>
+  <noscript><img class="noscene" src="img/poster-1440.jpg" width="1440" height="1000" alt="Белая стена, в ней пять синих квартир. Одна висит в воздухе перед своей нишей."></noscript>
+</section>
+
+<!-- 2. Знакомая картина: всё в воздухе -->
+<section class="mess" aria-labelledby="h-mess">
+  <svg class="sun s1" viewBox="0 0 456 392" aria-hidden="true"><use href="#pane"/></svg>
+  <div class="mess-in">
+    <h2 id="h-mess">Бронь в одном письме. <br>Выплата в другом.</h2>
+    <p class="mess-p">А гость пишет, пока Вы на работе.</p>
+    <div class="bits" aria-hidden="true">
+      <div class="air b1" data-d="1"><div class="paper"><b>Новая бронь</b><span>Дарья, 12-15 января</span><i></i><i></i><i class="s"></i></div></div>
+      <div class="air b2" data-d=".55"><div class="paper"><b>Выплата</b><span class="big">8 415 ₽</span></div></div>
+      <div class="air b3" data-d=".8"><div class="say">Здравствуйте! А где можно припарковаться?</div></div>
+      <div class="air b4" data-d=".35"><div class="paper"><b>Счёт за свет</b><span>1 240 ₽ до 20 января</span></div></div>
+      <div class="air b5" data-d=".5"><div class="say">Можно заехать пораньше?</div></div>
+      <div class="air b6" data-d="1.25"><div class="paper"><b>Бронь отменена</b><span>Олег, 24-26 января</span><i></i><i class="s"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Почта: письма раскладываются по местам -->
+<section class="mail" id="pochta" aria-labelledby="h-mail">
+  <div class="mail-head">
+    <h2 id="h-mail">Письмо пришло. <br>Бронь в календаре.</h2>
+    <p>ИИ читает письма о Ваших квартирах и сам раскладывает всё по местам.</p>
+  </div>
+  <div class="mail-pin" id="mailPin">
+    <div class="letters" id="letters">
+      <article class="air letter" data-step="0"><div class="paper">
+        <header><b>Новая бронь</b><span>от площадки, 9:14</span></header>
+        <p>Здравствуйте! Гость <mark data-to="t-book" data-keep="l">Дарья</mark> забронировала квартиру <mark data-to="t-book">Лесная, 12</mark>. Даты: <mark data-to="t-book">12-15 января</mark>, двое гостей.</p>
+      </div></article>
+      <article class="air letter" data-step="1"><div class="paper">
+        <header><b>Выплата за бронь</b><span>от банка, 11:40</span></header>
+        <p>Бронь Дарьи: <mark data-to="t-pay">9 900 ₽</mark>, комиссия площадки <mark data-to="t-pay">1 485 ₽</mark>. На Ваш счёт поступило <mark data-to="t-pay" data-keep="r">8 415 ₽</mark>.</p>
+      </div></article>
+      <article class="air letter" data-step="2"><div class="paper">
+        <header><b>Счёт за свет</b><span>от энергосбыта, 18:05</span></header>
+        <p>Адрес: <mark data-to="t-doc">Лесная, 12</mark>. За декабрь к оплате <mark data-to="t-exp" data-keep="r">1 240 ₽</mark>. Квитанция во вложении.</p>
+      </div></article>
+      <p class="mail-end">Отмены и&nbsp;документы - так&nbsp;же.</p>
+    </div>
+
+    <div class="den" id="den"><img src="img/pochta.webp" width="1440" height="1350" alt="" loading="lazy" decoding="async">
+    <div class="app" id="mailApp">
+      <div class="rays" aria-hidden="true"><svg viewBox="0 0 480 450" preserveAspectRatio="none"><path d="M85 158L222 97 260 134 148 212ZM160 226L266 141 341 216 275 343ZM0 345L128 250 255 378 232 437 0 437ZM0 193L50 176 110 237 0 315Z"/></svg></div>
+      <div class="app-bar"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#3442C8"/><path fill="#fff" d="M3 13V3H8.2A4.8 4.8 0 0 1 13 7.8V8.1A3 3 0 0 0 10 8.05V7.8A1.8 1.8 0 0 0 8.2 6H6V13Z"/><circle cx="11.35" cy="11" r="2.05" fill="#fff"/></svg><b>Январь</b><span class="ex">Пример</span></div>
+      <div class="cal" style="--from:10">
+        <div class="cal-d"><span></span><div class="days"><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i></div></div>
+        <div class="cal-r"><span>Лесная, 12</span><div class="lane"><em style="--s:5.5;--l:3" class="soft cut">Игорь</em><u class="slot" id="t-book" style="--s:2.5;--l:3"></u><em class="new" data-for="t-book" style="--s:2.5;--l:3">Дарья</em></div></div>
+        <div class="cal-r"><span>Речная, 4</span><div class="lane"><em style="--s:0;--l:2.5" class="soft">Анна</em><em style="--s:4.5;--l:4" class="soft">Марина</em></div></div>
+        <div class="cal-r"><span>Мира, 31</span><div class="lane"><em style="--s:1.5;--l:5" class="soft">Олег</em></div></div>
+      </div>
+      <div class="app-2">
+        <div class="led"><h3>Доходы <span>Лесная, 12</span></h3>
+          <p class="row soft"><span>Вера, 8-10 января</span><b>+6 200 ₽</b></p>
+          <div class="row-s"><u class="slot" id="t-pay"></u><p class="row new" data-for="t-pay"><span>Дарья, 12-15 января</span><b>+8 415 ₽</b></p></div>
+        </div>
+        <div class="led"><h3>Документы и расходы</h3>
+          <div class="row-s"><u class="slot" id="t-doc"></u><p class="row new" data-for="t-doc"><span>Счёт за свет, декабрь</span></p></div>
+          <div class="row-s"><u class="slot" id="t-exp"></u><p class="row new" data-for="t-exp"><span>Расход, Лесная, 12</span><b>-1 240 ₽</b></p></div>
+        </div>
+      </div>
+      <svg class="line" aria-hidden="true"><rect pathLength="1"/></svg>
+    </div></div>
+    <div class="fly" id="fly" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 3б. Пароль не нужен: в нишу входят три письма, остальные остаются снаружи -->
+<section class="pass" aria-labelledby="h-pass">
+  <div class="gate" id="gate" aria-hidden="true">
+    <div class="hole"><img src="img/niche.webp" width="1052" height="842" alt="" loading="lazy" decoding="async"></div>
+    <div class="env v1"><svg viewBox="0 0 300 190" preserveAspectRatio="none"><path d="M0 0L150 108L300 0"/></svg><span>Личное</span></div>
+    <div class="env v2"><svg viewBox="0 0 300 190" preserveAspectRatio="none"><path d="M0 0L150 108L300 0"/></svg><span>От мамы</span></div>
+    <div class="env v3"><svg viewBox="0 0 300 190" preserveAspectRatio="none"><path d="M0 0L150 108L300 0"/></svg><span>Билеты</span></div>
+    <div class="env v4"><svg viewBox="0 0 300 190" preserveAspectRatio="none"><path d="M0 0L150 108L300 0"/></svg><span>Скидки</span></div>
+    <div class="air go g1"><div class="paper"><b>Площадка</b><span>Новая бронь</span></div></div>
+    <div class="air go g2"><div class="paper"><b>Банк</b><span>Выплата за бронь</span></div></div>
+    <div class="air go g3"><div class="paper"><b>Энергосбыт</b><span>Счёт за декабрь</span></div></div>
+  </div>
+  <div class="pass-t">
+    <h2 id="h-pass">Пароль от почты не нужен.</h2>
+    <p>Вы пересылаете только письма площадок, банка и коммунальных служб. Остальной ящик мы не видим.</p>
+    <a class="btn" href="#dostup">Получить ранний доступ</a>
+  </div>
+</section>
+
+<!-- 4. Гости: спальня ночью во весь экран -->
+<section class="night" id="gosti" aria-labelledby="h-night">
+  <div class="room" data-room="O" id="roomO">
+    <picture><source media="(max-width:699px)" srcset="img/spalnya-m-off.webp"><img src="img/spalnya-d-off.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></picture>
+    <picture class="lamp"><source media="(max-width:699px)" srcset="img/spalnya-m-on.webp"><img src="img/spalnya-d-on.webp" width="1920" height="1200" alt="Спальня ночью: кровать, чемодан гостя, горит лампа" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="night-in">
+    <div class="night-t">
+      <h2 id="h-night">Гость спросил ночью. Ответ ушёл.</h2>
+      <p>Nokly отвечает по данным Вашей квартиры. Скидку, жалобу и деньги передаёт Вам.</p>
+    </div>
+    <div class="chat" id="chat">
+      <p class="chat-ex">Пример переписки</p>
+      <div class="msg g"><small>Гость, 23:40</small><p>Какой пароль от Wi-Fi?</p></div>
+      <div class="msg n"><p>Сеть Home-24, пароль sunset2024.</p><small>Nokly, из карточки квартиры</small></div>
+      <div class="msg g"><p>Можно выехать в 15:00?</p></div>
+      <div class="msg n"><p>Уточню у хозяина и напишу Вам.</p></div>
+      <div class="ask" id="ask">
+        <p><b>Просят поздний выезд.</b> Выезд по правилам - 12:00.</p>
+        <div class="ask-b" role="group" aria-label="Ваше решение"><button type="button" data-a="Можно выехать в 15:00. Хорошего вечера!">Можно</button><button type="button" data-a="Можно выехать в 15:00, доплата 1 000 ₽. Подходит?">С доплатой</button><button type="button" data-a="К сожалению, не получится: выезд до 12:00.">Нельзя</button></div>
+      </div>
+      <div class="msg n done" id="done" hidden><p></p><small>Nokly, по Вашему решению</small></div>
+      <button class="again" id="again" type="button" hidden>Решить иначе</button>
+      <p class="sr" aria-live="polite" id="chatLive"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Договор: окна квартир меняют условия -->
+<section class="deal" id="dogovor" aria-labelledby="h-deal">
+  <svg class="sun s2" viewBox="0 0 456 392" aria-hidden="true"><use href="#pane"/></svg>
+  <div class="deal-t">
+    <h2 id="h-deal">Договор подписан по SMS.</h2>
+    <p>ИИ собирает условия под каждую квартиру. Вы проверяете, гость подписывает кодом.</p>
+    <div class="wins" role="group" aria-label="Выберите квартиру">
+      <button type="button" class="win" data-f="0" aria-pressed="true"><span class="pic"><img src="img/kv-n.webp" width="750" height="382" alt="" loading="lazy"></span><b>Лесная, 12</b></button>
+      <button type="button" class="win" data-f="1" aria-pressed="false"><span class="pic"><img src="img/kv-o.webp" width="636" height="368" alt="" loading="lazy"></span><b>Речная, 4</b></button>
+      <button type="button" class="win" data-f="2" aria-pressed="false"><span class="pic"><img src="img/kv-k.webp" width="550" height="368" alt="" loading="lazy"></span><b>Мира, 31</b></button>
+    </div>
+  </div>
+  <div class="deal-s">
+    <div class="air sheet" id="sheet"><div class="paper">
+      <svg class="sheet-l" viewBox="0 -142 472.1 184" role="img" aria-label="Nokly"><use href="#w-body"/><use href="#w-dot"/><use href="#okly"/></svg>
+      <h3>Договор найма квартиры</h3>
+      <dl id="terms">
+        <div><dt>Адрес</dt><dd>Лесная, 12</dd></div><div><dt>Гость</dt><dd>Дарья</dd></div><div><dt>Срок</dt><dd>12-15 января</dd></div>
+        <div><dt>Гостей</dt><dd>до 2</dd></div><div><dt>Залог</dt><dd>3 000 ₽</dd></div><div><dt>Заезд и выезд</dt><dd>14:00 и 12:00</dd></div><div><dt>С животными</dt><dd>нельзя</dd></div>
+      </dl>
+      <div class="sign"><span>Гость</span><svg viewBox="0 0 220 70" aria-hidden="true"><path pathLength="1" d="M8 48c10-22 22-40 30-38 9 3-10 40-20 45-6 3-4-6 6-14 14-11 22-12 24-7 1 5-9 12-6 15 5 4 16-19 20-17 3 2-6 15-2 16 5 1 13-18 18-17 4 1-5 16 0 17 6 1 14-22 22-21 6 1-3 19 3 20 9 1 22-26 32-25 8 1-9 21-1 22 14 2 34-18 68-24"/></svg><small>Пример договора</small></div>
+    </div></div>
+    <div class="air sms" id="sms"><div class="paper"><b>Код из SMS</b><div class="code"><i>4</i><i>0</i><i>2</i><i>7</i></div></div></div>
+  </div>
+</section>
+
+<!-- 6. Выезд, уборка, заезд -->
+<section class="turn" id="uborka" aria-labelledby="h-turn">
+  <div class="turn-r">
+    <div class="open"><img src="img/uborka.webp" width="1400" height="1050" alt="Комната после выезда: кровать, стопка чистого белья на табурете, ведро" loading="lazy" decoding="async"></div>
+    <div class="air task" id="task"><div class="paper">
+      <small>Задача клинеру</small><b>Уборка сегодня, 13:00</b><span>Лесная, 12</span>
+      <ul><li>Сменить бельё</li><li>Проверить квартиру</li><li>Починить кран</li></ul>
+    </div></div>
+  </div>
+  <div class="turn-t">
+    <h2 id="h-turn">Гость выехал. Уборка назначена.</h2>
+    <p>Ваш клинер видит задачу: квартира и время. Так же - ремонт и проверка квартиры.</p>
+  </div>
+  <div class="arrive">
+    <h3>Заезд без переписки.</h3>
+    <p>Инструкцию и код от двери гость получает вовремя.</p>
+    <div class="air entry" id="entry"><div class="paper">
+      <small>Гостю, в день заезда</small>
+      <p>Лесная, 12, подъезд 2, этаж 5. Код от двери:</p>
+      <b class="pin">4719</b>
+      <small>Пример</small>
+    </div></div>
+  </div>
+</section>
+
+<!-- 7. Деньги: вопрос обычными словами, ответ - дом с окнами -->
+<section class="money" id="dengi" aria-labelledby="h-money">
+  <svg class="sun s4" viewBox="0 0 456 392" aria-hidden="true"><use href="#pane"/></svg>
+  <div class="askline"><h2 id="h-money" data-type="«Сколько я заработал в декабре?»">«Сколько я заработал в декабре?»</h2></div>
+  <p class="money-p">Спросите обычными словами. Помощник посчитает по Вашим броням и расходам.</p>
+  <div class="money-g">
+    <div class="sum">
+      <p class="sum-k">Прибыль за декабрь</p>
+      <p class="sum-n"><span data-count="45500">45 500</span> ₽</p>
+      <dl><div><dt>Доходы</dt><dd>64 200 ₽</dd></div><div><dt>Расходы</dt><dd>18 700 ₽</dd></div></dl>
+      <p class="sum-w">Больше всего принесла «Лесная, 12».</p>
+      <p class="sum-l">Доходы, расходы и прибыль - по каждой квартире.</p>
+    </div>
+    <figure class="house" id="house">
+      <div class="shafts">
+        <div class="shaft" data-in="22" data-out="7"><div class="wg"><i class="" style="--i:0"></i><i class="" style="--i:1"></i><i class="" style="--i:2"></i><i class="" style="--i:3"></i><i class="" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i><i class="" style="--i:12"></i><i class="" style="--i:13"></i><i class="" style="--i:14"></i><i class="" style="--i:15"></i><i class="" style="--i:16"></i><i class="" style="--i:17"></i><i class="" style="--i:18"></i><i class="" style="--i:19"></i><i class="" style="--i:20"></i><i class="" style="--i:21"></i><i class="x" style="--i:22"></i><i class="x" style="--i:23"></i><i class="x" style="--i:24"></i><i class="x" style="--i:25"></i><i class="x" style="--i:26"></i><i class="x" style="--i:27"></i><i class="x" style="--i:28"></i></div><b>22 000 ₽</b><span>Лесная, 12</span></div>
+        <div class="shaft" data-in="14" data-out="6"><div class="wg"><i class="" style="--i:0"></i><i class="" style="--i:1"></i><i class="" style="--i:2"></i><i class="" style="--i:3"></i><i class="" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i><i class="" style="--i:12"></i><i class="" style="--i:13"></i><i class="x" style="--i:14"></i><i class="x" style="--i:15"></i><i class="x" style="--i:16"></i><i class="x" style="--i:17"></i><i class="x" style="--i:18"></i><i class="x" style="--i:19"></i></div><b>14 000 ₽</b><span>Речная, 4</span></div>
+        <div class="shaft" data-in="9" data-out="6"><div class="wg"><i class="" style="--i:0"></i><i class="" style="--i:1"></i><i class="" style="--i:2"></i><i class="" style="--i:3"></i><i class="" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="x" style="--i:9"></i><i class="x" style="--i:10"></i><i class="x" style="--i:11"></i><i class="x" style="--i:12"></i><i class="x" style="--i:13"></i><i class="x" style="--i:14"></i></div><b>9 500 ₽</b><span>Мира, 31</span></div>
+      </div>
+      <figcaption>Синее окно - прибыль, пустое - расход. Одно окно - около 1 000 ₽. Пример.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 8. Остальное: список и живой экран приложения -->
+<section class="rest" id="vokrug" aria-labelledby="h-rest"><div class="rest-pin" id="restPin">
+  <h2 id="h-rest">И всё, что вокруг.</h2>
+  <div class="rest-g" id="rest">
+    <div class="it on"><button type="button" aria-expanded="true" aria-controls="s0"><b>Календарь</b><span>Все брони всех квартир.</span></button>
+      <div class="scr" id="s0"><div class="app">
+        <div class="app-bar"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#ico-n"/></svg><b>Календарь</b><span class="ex">Пример</span></div>
+        <div class="cal">
+          <div class="cal-d"><span></span><div class="days"><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i></div></div>
+          <div class="cal-r"><span>Лесная, 12</span><div class="lane"><em class="now" style="--s:2.5;--l:3">Дарья</em><em class="soft cut" style="--s:5.5;--l:3">Игорь</em></div></div>
+          <div class="cal-r"><span>Речная, 4</span><div class="lane"><em class="soft" style="--s:0;--l:2.5">Анна</em><em class="now" style="--s:4.5;--l:4">Марина</em></div></div>
+          <div class="cal-r"><span>Мира, 31</span><div class="lane"><em class="now" style="--s:1.5;--l:5">Олег</em></div></div>
+          <div class="cal-r"><span>Садовая, 8</span><div class="lane"><em class="soft" style="--s:0;--l:1.5">Инна</em><em class="now" style="--s:3.5;--l:2">Пётр</em><em class="soft gone" style="--s:6.5;--l:3.5">Семья Ким</em></div></div>
+        </div>
+        <p class="app-n">Сегодня 14 января: заезд на Речной в 15:00.</p>
+      </div></div></div>
+    <div class="it"><button type="button" aria-expanded="false" aria-controls="s1"><b>Защита от овербукинга</b><span>Закроем даты там, где площадка это позволяет, и сразу предупредим о накладке.</span></button>
+      <div class="scr" id="s1"><div class="app">
+        <div class="app-bar"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#ico-n"/></svg><b>Лесная, 12</b><span class="ex">Пример</span></div>
+        <div class="cal over">
+          <div class="cal-d"><span></span><div class="days"><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i></div></div>
+          <div class="cal-r"><span>Площадка 1</span><div class="lane"><em class="now" style="--s:2.5;--l:3">Дарья</em></div></div>
+          <div class="cal-r"><span>Площадка 2</span><div class="lane"><em class="bad" style="--s:3.5;--l:2">Роман</em></div></div>
+          <div class="cal-r"><span>Площадка 3</span><div class="lane"><em class="shut" style="--s:2.5;--l:3">Закрыто</em></div></div>
+        </div>
+        <div class="alert"><b>Накладка: 13 и 14 января</b><p>Роман забронировал с 13 по 15, а Дарья живёт до 15. Выберите, что ему предложить.</p></div>
+      </div></div></div>
+    <div class="it"><button type="button" aria-expanded="false" aria-controls="s2"><b>Цены</b><span>Подсказываем цену под спрос и сезон.</span></button>
+      <div class="scr" id="s2"><div class="app">
+        <div class="app-bar"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#ico-n"/></svg><b>Цена за ночь</b><span class="ex">Пример</span></div>
+        <div class="price-w">
+          <div style="--h:46%"><b>3 100</b><i></i><span>пн</span></div><div style="--h:46%"><b>3 100</b><i></i><span>вт</span></div><div style="--h:49%"><b>3 300</b><i></i><span>ср</span></div><div style="--h:54%"><b>3 600</b><i></i><span>чт</span></div><div class="hi" style="--h:72%"><b>4 800</b><i></i><span>пт</span></div><div class="hi" style="--h:78%"><b>5 200</b><i></i><span>сб</span></div><div style="--h:52%"><b>3 500</b><i></i><span>вс</span></div>
+        </div>
+        <div class="tip"><p><b>На выходные можно поднять.</b> Свободна одна ночь, спрос выше обычного. Цену ставите Вы.</p></div>
+      </div></div></div>
+    <div class="it"><button type="button" aria-expanded="false" aria-controls="s3"><b>Аналитика</b><span>Какая площадка приносит больше и сколько берёт комиссии. Отчёты в Excel и PDF.</span></button>
+      <div class="scr" id="s3"><div class="app">
+        <div class="app-bar"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#ico-n"/></svg><b>Декабрь по площадкам</b><span class="ex">Пример</span></div>
+        <div class="ana">
+          <div style="--a:100%;--k:15%"><p><b>Площадка 1</b><span>38 000 ₽</span></p><i><u></u></i><small>комиссия 5 700 ₽</small></div>
+          <div style="--a:44.7%;--k:12%"><p><b>Площадка 2</b><span>17 000 ₽</span></p><i><u></u></i><small>комиссия 2 040 ₽</small></div>
+          <div style="--a:24.2%;--k:0%"><p><b>Напрямую</b><span>9 200 ₽</span></p><i><u></u></i><small>без комиссии</small></div>
+        </div>
+        <p class="files"><span>Декабрь.xlsx</span><span>Декабрь.pdf</span></p>
+      </div></div></div>
+    <div class="it"><button type="button" aria-expanded="false" aria-controls="s4"><b>База</b><span>Квартиры, гости и документы в одном месте.</span></button>
+      <div class="scr" id="s4"><div class="app">
+        <div class="app-bar"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#ico-n"/></svg><b>Квартиры</b><span class="ex">Пример</span></div>
+        <div class="base">
+          <div><img src="img/kv-n.webp" width="750" height="382" alt="" loading="lazy"><p><b>Лесная, 12</b><span>Живёт Дарья до 15 января</span></p></div>
+          <div><img src="img/kv-o.webp" width="636" height="368" alt="" loading="lazy"><p><b>Речная, 4</b><span>Заезд сегодня в 15:00</span></p></div>
+          <div><img src="img/kv-k.webp" width="550" height="368" alt="" loading="lazy"><p><b>Мира, 31</b><span>Живёт Олег до 16 января</span></p></div>
+        </div>
+        <p class="files"><span>Гости: 24</span><span>Договоры: 19</span><span>Счета: 11</span></p>
+      </div></div></div>
+  </div>
+</div></section>
+
+<!-- 9. Доверие -->
+<section class="trust ask-me" id="doverie" aria-labelledby="h-trust">
+  <svg class="trust-n" id="trustN" viewBox="0 -100 96.4 100.6" aria-hidden="true"><use href="#n-body"/><use class="tdot" href="#n-dot"/></svg>
+  <h2 id="h-trust">Квартирой управляете Вы.</h2>
+  <div class="trust-g">
+    <div class="tr"><div><h3>ИИ не решает за Вас.</h3><p>Скидки, поздний выезд, жалобы и деньги - только Ваше слово. Включите «Сначала покажи мне», и без Вас ничего не уйдёт.</p></div>
+      <div class="tr-x"><button class="sw" id="sw" type="button" role="switch" aria-checked="true"><i></i><span>Сначала покажи мне</span></button></div></div>
+    <div class="tr"><div><h3>Всё видно.</h3><p>Под ответом гостю - откуда он взят. Под записью - из какого письма.</p></div>
+      <div class="tr-x"><p class="src"><b>Выезд до 12:00.</b><small>из карточки «Лесная, 12»</small></p><p class="src"><b>+8 415 ₽</b><small>из письма банка, 11:40</small></p></div></div>
+    <div class="tr"><div><h3>Почта под Вашим контролем.</h3><p>Приходит только то, что Вы пересылаете. Уберёте правило - новые письма перестанут приходить.</p></div>
+      <div class="tr-x"><button class="sw" id="sw2" type="button" role="switch" aria-checked="true"><i></i><span>Пересылать письма банка</span></button></div></div>
+    <div class="tr"><div><h3>Без процента с брони.</h3><p>Мы приложение, а не управляющая компания. Клинеры у Вас свои.</p></div>
+      <div class="tr-x"><p class="zero"><b>0 ₽</b><small>берём с каждой брони</small></p></div></div>
+  </div>
+  <p class="trust-h">ИИ может ошибаться. Поэтому мы показываем источник и спорное отдаём Вам.</p>
+</section>
+
+<!-- 10. Цена: квартиры встают в стену -->
+<section class="cost" id="cena" aria-labelledby="h-cost">
+  <svg class="sun s3" viewBox="0 0 456 392" aria-hidden="true"><use href="#pane"/></svg>
+  <div class="cost-t">
+    <h2 id="h-cost">990 ₽ за первую квартиру.</h2>
+    <p>Каждая следующая - 490 ₽. Цена за месяц, это план.</p>
+    <div class="step" role="group" aria-labelledby="q-l"><span id="q-l">Сколько квартир</span><div><button type="button" id="less" aria-label="Меньше квартир">-</button><output id="qty">2</output><button type="button" id="more" aria-label="Больше квартир">+</button></div></div>
+    <p class="cost-n" aria-live="polite"><b id="sum">1 480 ₽</b> <span>в месяц</span></p>
+    <p class="cost-f">Сейчас ничего платить не нужно.</p>
+    <a class="btn" href="#dostup">Получить ранний доступ</a>
+  </div>
+  <div class="wall5" id="wall5" aria-hidden="true">
+    <div class="ni n1 on"><img class="void" src="img/kv-n-pusto.webp" width="750" height="382" alt="" loading="lazy"><span><img src="img/kv-n.webp" width="750" height="382" alt="" loading="lazy"></span></div>
+    <div class="ni n2 on"><img class="void" src="img/kv-o-pusto.webp" width="636" height="368" alt="" loading="lazy"><span><img src="img/kv-o.webp" width="636" height="368" alt="" loading="lazy"></span></div>
+    <div class="ni n3"><img class="void" src="img/kv-k-pusto.webp" width="550" height="368" alt="" loading="lazy"><span><img src="img/kv-k.webp" width="550" height="368" alt="" loading="lazy"></span></div>
+    <div class="ni n4"><img class="void" src="img/kv-y-pusto.webp" width="510" height="368" alt="" loading="lazy"><span><img src="img/kv-y.webp" width="510" height="368" alt="" loading="lazy"></span></div>
+    <div class="ni n5"><img class="void" src="img/kv-l-pusto.webp" width="604" height="368" alt="" loading="lazy"><span><img src="img/kv-l.webp" width="604" height="368" alt="" loading="lazy"></span></div>
+  </div>
+</section>
+
+<!-- 11. Вопросы -->
+<section class="faq" id="voprosy" aria-labelledby="h-faq">
+  <h2 id="h-faq">Вопросы</h2>
+  <div class="faq-l">
+    <details><summary>Когда открытие?</summary><p>Скоро. Точную дату пока не называем. Оставьте контакт, и мы напишем.</p></details>
+    <details><summary>Нужен пароль от моей почты?</summary><p>Нет. Вы настраиваете пересылку нужных писем у себя в ящике.</p></details>
+    <details><summary>А если ИИ ответит гостю ерунду?</summary><p>Ошибиться он может. Отвечает он по карточке квартиры, чего там нет - уточняет у Вас. Можно сначала проверять каждый ответ.</p></details>
+    <details><summary>У меня одна квартира. Мне это нужно?</summary><p>Если письма и вопросы гостей отнимают вечера - да. Если пара сообщений в неделю, возможно, нет.</p></details>
+    <details><summary>С какими площадками будет работать?</summary><p>Список назовём перед открытием. Обещать то, что не проверили, не будем.</p></details>
+    <details><summary>Вы берёте квартиры в управление?</summary><p>Нет. Это приложение для Вас. Процент с брони не берём.</p></details>
+  </div>
+</section>
+
+<!-- 12. Ранний доступ: пустая квартира ждёт -->
+<section class="open-s" id="dostup" aria-labelledby="h-open">
+  <div class="room" id="roomE">
+    <picture><source media="(max-width:899px)" srcset="img/pustaya-m-off.webp"><img src="img/pustaya-d-off.webp" width="1880" height="1175" alt="" loading="lazy" decoding="async"></picture>
+    <picture class="lamp"><source media="(max-width:899px)" srcset="img/pustaya-m-on.webp"><img src="img/pustaya-d-on.webp" width="1880" height="1175" alt="Пустая синяя квартира: торшер и чемодан" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="open-in">
+    <div class="open-t">
+      <h2 id="h-open">Скоро открытие.</h2>
+      <p>Оставьте контакт - напишем, когда откроем доступ.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="f">
+        <label for="contact">Почта или телефон</label>
+        <input id="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="e-contact">
+        <p class="err" id="e-contact" hidden>Проверьте почту или телефон.</p>
+      </div>
+      <fieldset class="f"><legend>Сколько квартир</legend>
+        <div class="seg"><label><input type="radio" name="flats" value="1"><span>1</span></label><label><input type="radio" name="flats" value="2-3"><span>2-3</span></label><label><input type="radio" name="flats" value="4-10"><span>4-10</span></label><label><input type="radio" name="flats" value="10+"><span>больше 10</span></label></div>
+        <p class="err" id="e-flats" hidden>Выберите, сколько квартир.</p>
+      </fieldset>
+      <div class="f">
+        <label class="ck"><input type="checkbox" id="ok" name="ok" aria-describedby="e-ok"><i aria-hidden="true"></i><span>Согласен на <a href="#" id="polLink">обработку персональных данных</a></span></label>
+        <p class="err" id="e-ok" hidden>Без согласия записать контакт нельзя.</p>
+      </div>
+      <button class="btn" id="send" type="submit" disabled>Получить ранний доступ</button>
+      <noscript><p class="st">Чтобы отправить заявку, включите JavaScript.</p></noscript>
+      <p class="st" id="st" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <svg class="foot-l" viewBox="0 -142 472.1 184" role="img" aria-label="Nokly"><use href="#w-body"/><use href="#w-dot"/><use href="#okly"/></svg>
+  <span>Приложение для посуточной аренды</span>
+  <button type="button" id="polBtn">Политика обработки данных</button>
+</footer>
+
+<dialog id="pol" aria-labelledby="pol-h"><h2 id="pol-h">Политика обработки данных</h2><p>Текста пока нет: он появится вместе с приёмом заявок. Сначала назовём, кто отвечает за данные и как их удалить. До этого форма никуда ничего не отправляет.</p><form method="dialog"><button class="btn btn-b">Понятно</button></form></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ico-n"><rect width="16" height="16" rx="4" fill="#3442C8"/><path fill="#fff" d="M3 13V3H8.2A4.8 4.8 0 0 1 13 7.8V8.1A3 3 0 0 0 10 8.05V7.8A1.8 1.8 0 0 0 8.2 6H6V13Z"/><circle cx="11.35" cy="11" r="2.05" fill="#fff"/></g></defs></svg>
+<script src="app.js?v=5"></script>
+</body>
+</html>
