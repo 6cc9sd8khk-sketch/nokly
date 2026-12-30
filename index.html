@@ -22,7 +22,7 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("m")</script>
 <!--preload--><script>
 /* первый экран - раньше всего остального; манифест и шрифт - только с сервера, по двойному клику браузер их не даст */
@@ -76,8 +76,8 @@ if(web){add({rel:"preload",as:"font",type:"font/woff2",href:"font/Akt.woff2",cro
     <h2 id="h-mess">Бронь в одном письме. <br>Выплата в другом.</h2>
     <p class="mess-p">А гость пишет, пока Вы на работе.</p>
     <div class="bits" aria-hidden="true">
-      <div class="air b1" data-d="1"><div class="paper"><b>Новая бронь</b><span>Дарья, 12-15 января</span><i></i><i></i><i class="s"></i></div></div>
-      <div class="air b2" data-d=".55"><div class="paper"><b>Выплата</b><span class="big">8 415 ₽</span></div></div>
+      <div class="air b1" data-d=".25"><div class="paper"><b>Новая бронь</b><span>Дарья, 12-15 января</span><i></i><i></i><i class="s"></i></div></div>
+      <div class="air b2" data-d=".2"><div class="paper"><b>Выплата</b><span class="big">8 415 ₽</span></div></div>
       <div class="air b3" data-d=".8"><div class="say">Здравствуйте! А где можно припарковаться?</div></div>
       <div class="air b4" data-d=".35"><div class="paper"><b>Счёт за свет</b><span>1 240 ₽ до 20 января</span></div></div>
       <div class="air b5" data-d=".5"><div class="say">Можно заехать пораньше?</div></div>
@@ -96,7 +96,7 @@ if(web){add({rel:"preload",as:"font",type:"font/woff2",href:"font/Akt.woff2",cro
     <div class="letters" id="letters">
       <article class="air letter" data-step="0"><div class="paper">
         <header><b>Новая бронь</b><span>от площадки, 9:14</span></header>
-        <p>Здравствуйте! Гость <mark data-to="t-book" data-keep="l">Дарья</mark> забронировала квартиру <mark data-to="t-book">Лесная, 12</mark>. Даты: <mark data-to="t-book">12-15 января</mark>, двое гостей.</p>
+        <p>Здравствуйте! <mark data-to="t-book" data-keep="l">Дарья</mark> забронировала квартиру <mark data-to="t-book">Лесная, 12</mark>. Даты: <mark data-to="t-book">12-15 января</mark>, двое гостей.</p>
       </div></article>
       <article class="air letter" data-step="1"><div class="paper">
         <header><b>Выплата за бронь</b><span>от банка, 11:40</span></header>
@@ -337,7 +337,7 @@ if(web){add({rel:"preload",as:"font",type:"font/woff2",href:"font/Akt.woff2",cro
   <svg class="sun s3" viewBox="0 0 456 392" aria-hidden="true"><use href="#pane"/></svg>
   <div class="cost-t">
     <h2 id="h-cost">990 ₽ за первую квартиру.</h2>
-    <p>Каждая следующая - 490 ₽. Цена за месяц, это план.</p>
+    <p>Каждая следующая - 490 ₽. Это цена за месяц, пока планируемая.</p>
     <div class="step" role="group" aria-labelledby="q-l"><span id="q-l">Сколько квартир</span><div><button type="button" id="less" aria-label="Меньше квартир">-</button><output id="qty">2</output><button type="button" id="more" aria-label="Больше квартир">+</button></div></div>
     <p class="cost-n" aria-live="polite"><b id="sum">1 480 ₽</b> <span>в месяц</span></p>
     <p class="cost-f">Сейчас ничего платить не нужно.</p>
@@ -358,7 +358,7 @@ if(web){add({rel:"preload",as:"font",type:"font/woff2",href:"font/Akt.woff2",cro
   <div class="faq-l">
     <details><summary>Когда открытие?</summary><p>Скоро. Точную дату пока не называем. Оставьте контакт, и мы напишем.</p></details>
     <details><summary>Нужен пароль от моей почты?</summary><p>Нет. Вы настраиваете пересылку нужных писем у себя в ящике.</p></details>
-    <details><summary>А если ИИ ответит гостю ерунду?</summary><p>Ошибиться он может. Отвечает он по карточке квартиры, чего там нет - уточняет у Вас. Можно сначала проверять каждый ответ.</p></details>
+    <details><summary>А если ИИ ответит гостю ерунду?</summary><p>Ошибиться он может. Отвечает он по карточке квартиры. Чего там нет, уточняет у Вас. Можно сначала проверять каждый ответ.</p></details>
     <details><summary>У меня одна квартира. Мне это нужно?</summary><p>Если письма и вопросы гостей отнимают вечера - да. Если пара сообщений в неделю, возможно, нет.</p></details>
     <details><summary>С какими площадками будет работать?</summary><p>Список назовём перед открытием. Обещать то, что не проверили, не будем.</p></details>
     <details><summary>Вы берёте квартиры в управление?</summary><p>Нет. Это приложение для Вас. Процент с брони не берём.</p></details>
@@ -407,6 +407,6 @@ if(web){add({rel:"preload",as:"font",type:"font/woff2",href:"font/Akt.woff2",cro
 <dialog id="pol" aria-labelledby="pol-h"><h2 id="pol-h">Политика обработки данных</h2><p>Текста пока нет: он появится вместе с приёмом заявок. Сначала назовём, кто отвечает за данные и как их удалить. До этого форма никуда ничего не отправляет.</p><form method="dialog"><button class="btn btn-b">Понятно</button></form></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ico-n"><rect width="16" height="16" rx="4" fill="#3442C8"/><path fill="#fff" d="M3 13V3H8.2A4.8 4.8 0 0 1 13 7.8V8.1A3 3 0 0 0 10 8.05V7.8A1.8 1.8 0 0 0 8.2 6H6V13Z"/><circle cx="11.35" cy="11" r="2.05" fill="#fff"/></g></defs></svg>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
